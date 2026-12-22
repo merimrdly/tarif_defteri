@@ -1,5 +1,7 @@
 package com.tarifdefteri
 
+import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.view.inputmethod.EditorInfo
 import android.widget.Toast
@@ -13,13 +15,23 @@ class TarifFormActivity : AppCompatActivity() {
     private lateinit var veritabani: TarifVeritabani
     private val malzemeler = mutableListOf<Malzeme>()
 
+    /** 0 ise yeni tarif ekleniyor, değilse bu numaralı tarif düzenleniyor. */
+    private var tarifId = 0L
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         b = ActivityTarifFormBinding.inflate(layoutInflater)
         setContentView(b.root)
         veritabani = TarifVeritabani(this)
 
-        if (savedInstanceState != null) malzemeleriGeriYukle(savedInstanceState)
+        tarifId = intent.getLongExtra(TARIF_ID, 0L)
+        if (tarifId != 0L) b.ustBar.setTitle(R.string.tarifi_duzenle)
+
+        if (savedInstanceState != null) {
+            malzemeleriGeriYukle(savedInstanceState)
+        } else if (tarifId != 0L) {
+            veritabani.bul(tarifId)?.let { formuDoldur(it) }
+        }
         malzemeleriCiz()
 
         b.ustBar.setNavigationOnClickListener { finish() }
@@ -51,6 +63,14 @@ class TarifFormActivity : AppCompatActivity() {
         val adlar = durum.getStringArrayList(ADLAR).orEmpty()
         val miktarlar = durum.getStringArrayList(MIKTARLAR).orEmpty()
         malzemeler.addAll(adlar.zip(miktarlar) { ad, miktar -> Malzeme(ad, miktar) })
+    }
+
+    private fun formuDoldur(tarif: Tarif) {
+        b.tarifAd.setText(tarif.ad)
+        b.sure.setText(tarif.sureDk.toString())
+        b.kisi.setText(tarif.kisi.toString())
+        b.yapilis.setText(tarif.yapilis)
+        malzemeler.addAll(tarif.malzemeler)
     }
 
     private fun malzemeEkle() {
@@ -97,20 +117,24 @@ class TarifFormActivity : AppCompatActivity() {
         }
         if (ad.isEmpty() || sure <= 0 || kisi <= 0 || malzemeler.isEmpty()) return
 
-        veritabani.ekle(
-            Tarif(
-                ad = ad,
-                sureDk = sure,
-                kisi = kisi,
-                yapilis = b.yapilis.text.toString().trim(),
-                malzemeler = malzemeler.toList()
-            )
+        val tarif = Tarif(
+            id = tarifId,
+            ad = ad,
+            sureDk = sure,
+            kisi = kisi,
+            yapilis = b.yapilis.text.toString().trim(),
+            malzemeler = malzemeler.toList()
         )
+        if (tarifId == 0L) veritabani.ekle(tarif) else veritabani.guncelle(tarif)
         finish()
     }
 
     companion object {
+        private const val TARIF_ID = "tarif_id"
         private const val ADLAR = "malzeme_adlari"
         private const val MIKTARLAR = "malzeme_miktarlari"
+
+        fun duzenleIntent(context: Context, tarifId: Long): Intent =
+            Intent(context, TarifFormActivity::class.java).putExtra(TARIF_ID, tarifId)
     }
 }

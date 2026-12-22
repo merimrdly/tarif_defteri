@@ -11,7 +11,9 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var b: ActivityMainBinding
     private lateinit var veritabani: TarifVeritabani
-    private val adapter = TarifAdapter()
+    private val adapter = TarifAdapter { tarif ->
+        startActivity(TarifDetayActivity.intent(this, tarif.id))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -23,6 +25,10 @@ class MainActivity : AppCompatActivity() {
         b.liste.adapter = adapter
         b.yeniTarif.setOnClickListener {
             startActivity(Intent(this, TarifFormActivity::class.java))
+        }
+        b.ornekleriEkle.setOnClickListener {
+            ORNEK_TARIFLER.forEach { veritabani.ekle(it) }
+            listele()
         }
     }
 

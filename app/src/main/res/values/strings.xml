@@ -4,8 +4,10 @@
     <string name="yeni_tarif">Tarif ekle</string>
     <string name="geri">Geri</string>
     <string name="bos_baslik">Defterin henüz boş</string>
-    <string name="bos_aciklama">İlk tarifini eklemek için aşağıdaki düğmeye dokun.</string>
+    <string name="bos_aciklama">İlk tarifini eklemek için aşağıdaki düğmeye dokun ya da hazır örneklerle başla.</string>
     <string name="tarif_bilgi">%1$d dk · %2$d kişilik</string>
+
+    <string name="ornekleri_ekle">Örnek tarifleri ekle</string>
 
     <string name="tarif_adi">Tarifin adı</string>
     <string name="sure">Süre (dk)</string>
@@ -17,6 +19,14 @@
     <string name="yapilisi">Yapılışı</string>
     <string name="kaydet">Kaydet</string>
     <string name="malzemeyi_cikar">%1$s malzemesini çıkar</string>
+
+    <string name="duzenle">Düzenle</string>
+    <string name="tarifi_duzenle">Tarifi düzenle</string>
+    <string name="sil">Sil</string>
+    <string name="vazgec">Vazgeç</string>
+    <string name="sil_baslik">Tarif silinsin mi?</string>
+    <string name="sil_mesaj">%1$s tarifi defterden kalıcı olarak silinecek.</string>
+    <string name="yapilis_yok">Yapılışı yazılmamış.</string>
 
     <string name="hata_ad">Tarifin adını yaz</string>
     <string name="hata_sayi">0\'dan büyük bir sayı yaz</string>

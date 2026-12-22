@@ -53,6 +53,14 @@
             android:text="@string/bos_aciklama"
             android:textAppearance="?attr/textAppearanceBodyLarge"
             android:textColor="@color/yazi_ikincil" />
+
+        <Button
+            android:id="@+id/ornekleriEkle"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/ornekleri_ekle" />
     </LinearLayout>
 
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton

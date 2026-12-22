@@ -48,6 +48,26 @@ class TarifVeritabani(context: Context) :
         }
     }
 
+    fun guncelle(tarif: Tarif) {
+        val db = writableDatabase
+        val id = arrayOf(tarif.id.toString())
+        db.beginTransaction()
+        try {
+            db.update("tarif", tarifDegerleri(tarif), "id = ?", id)
+            db.delete("malzeme", "tarif_id = ?", id)
+            malzemeleriYaz(db, tarif.id, tarif.malzemeler)
+            db.setTransactionSuccessful()
+        } finally {
+            db.endTransaction()
+        }
+    }
+
+    fun sil(id: Long) {
+        writableDatabase.delete("tarif", "id = ?", arrayOf(id.toString()))
+    }
+
+    fun bul(id: Long): Tarif? = hepsi().find { it.id == id }
+
     fun hepsi(): List<Tarif> {
         val malzemeler = malzemeleriOku()
         return readableDatabase

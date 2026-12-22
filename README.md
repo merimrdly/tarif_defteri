@@ -5,7 +5,8 @@ Kotlin ile yazılmış Android tarif defteri. Tarifler telefonda SQLite ile sakl
 ## Özellikler
 
 - Tarif ekleme (süre, kişi sayısı, malzemeler, yapılışı)
-- Tarifleri listeleme
+- Tarifleri listeleme, detayını görme, düzenleme ve silme
+- Boş deftere tek dokunuşla örnek tarif ekleme
 
 ## Çalıştırma
 
