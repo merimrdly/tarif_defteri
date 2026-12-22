@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="maydanoz">#2C5E3F</color>
+    <color name="maydanoz_acik">#D8E8DA</color>
+    <color name="limon">#F4C531</color>
+    <color name="zemin">#F3F6F1</color>
+    <color name="beyaz">#FFFFFF</color>
+    <color name="yazi">#1B2A20</color>
+    <color name="yazi_ikincil">#56665B</color>
+    <color name="cizgi">#C9D4CB</color>
+    <color name="domates">#B3372A</color>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.TarifDefteri" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/maydanoz</item>
+        <item name="colorOnPrimary">@color/beyaz</item>
+        <item name="colorPrimaryContainer">@color/limon</item>
+        <item name="colorOnPrimaryContainer">@color/yazi</item>
+        <item name="colorSecondaryContainer">@color/maydanoz_acik</item>
+        <item name="colorOnSecondaryContainer">@color/yazi</item>
+        <item name="colorSurface">@color/zemin</item>
+        <item name="colorSurfaceContainerHigh">@color/beyaz</item>
+        <item name="colorOnSurface">@color/yazi</item>
+        <item name="colorOnSurfaceVariant">@color/yazi_ikincil</item>
+        <item name="colorOutline">@color/cizgi</item>
+        <item name="colorError">@color/domates</item>
+        <item name="android:colorBackground">@color/zemin</item>
+        <item name="android:statusBarColor">@color/zemin</item>
+        <item name="android:navigationBarColor">@color/zemin</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>
