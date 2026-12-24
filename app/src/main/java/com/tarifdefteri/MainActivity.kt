@@ -26,6 +26,9 @@ class MainActivity : AppCompatActivity() {
         b.yeniTarif.setOnClickListener {
             startActivity(Intent(this, TarifFormActivity::class.java))
         }
+        b.evdeNeVar.setOnClickListener {
+            startActivity(Intent(this, EvdeNeVarActivity::class.java))
+        }
         b.ornekleriEkle.setOnClickListener {
             ORNEK_TARIFLER.forEach { veritabani.ekle(it) }
             listele()
@@ -47,5 +50,6 @@ class MainActivity : AppCompatActivity() {
         adapter.goster(tarifler)
         b.bos.isVisible = tarifler.isEmpty()
         b.liste.isVisible = tarifler.isNotEmpty()
+        b.evdeNeVar.isVisible = tarifler.isNotEmpty()
     }
 }

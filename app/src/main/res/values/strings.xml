@@ -28,6 +28,15 @@
     <string name="sil_mesaj">%1$s tarifi defterden kalıcı olarak silinecek.</string>
     <string name="yapilis_yok">Yapılışı yazılmamış.</string>
 
+    <string name="evde_ne_var">Evde ne var?</string>
+    <string name="evde_ne_var_aciklama">Malzemelerini yaz, ne pişirebileceğini gör.</string>
+    <string name="evdeki_malzeme">Yumurta, süt, un…</string>
+    <string name="temeller_var">Tuz, su, karabiber ve sıvı yağ var</string>
+    <string name="hepsi_var">Hepsi evde, hemen yapabilirsin</string>
+    <string name="eksik">Eksik: %1$s</string>
+    <string name="malzeme_yaz">Evdeki malzemeleri ekle, uygun tarifler burada çıksın.</string>
+    <string name="uygun_tarif_yok">Bu malzemeleri kullanan bir tarifin yok. Başka malzeme ekle ya da yeni tarif yaz.</string>
+
     <string name="hata_ad">Tarifin adını yaz</string>
     <string name="hata_sayi">0\'dan büyük bir sayı yaz</string>
     <string name="hata_malzeme">En az bir malzeme ekle</string>

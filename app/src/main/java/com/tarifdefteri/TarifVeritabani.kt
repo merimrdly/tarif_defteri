@@ -31,9 +31,32 @@ class TarifVeritabani(context: Context) :
                 "ad TEXT NOT NULL, " +
                 "miktar TEXT NOT NULL)"
         )
+        evdekilerTablosunuKur(db)
     }
 
-    override fun onUpgrade(db: SQLiteDatabase, eskiSurum: Int, yeniSurum: Int) = Unit
+    // Uygulamanın eski sürümü yüklüyse tarifler korunur, yalnızca yeni tablo eklenir.
+    override fun onUpgrade(db: SQLiteDatabase, eskiSurum: Int, yeniSurum: Int) {
+        if (eskiSurum < 2) evdekilerTablosunuKur(db)
+    }
+
+    private fun evdekilerTablosunuKur(db: SQLiteDatabase) {
+        db.execSQL("CREATE TABLE evdeki (id INTEGER PRIMARY KEY AUTOINCREMENT, ad TEXT NOT NULL UNIQUE)")
+    }
+
+    fun evdekiler(): List<String> = readableDatabase
+        .rawQuery("SELECT ad FROM evdeki ORDER BY id", null)
+        .use { c -> buildList { while (c.moveToNext()) add(c.getString(0)) } }
+
+    fun evdekiEkle(ad: String) {
+        val degerler = ContentValues().apply { put("ad", ad) }
+        writableDatabase.insertWithOnConflict(
+            "evdeki", null, degerler, SQLiteDatabase.CONFLICT_IGNORE
+        )
+    }
+
+    fun evdekiSil(ad: String) {
+        writableDatabase.delete("evdeki", "ad = ?", arrayOf(ad))
+    }
 
     fun ekle(tarif: Tarif): Long {
         val db = writableDatabase
@@ -120,6 +143,6 @@ class TarifVeritabani(context: Context) :
     }
 
     companion object {
-        private const val SURUM = 1
+        private const val SURUM = 2
     }
 }

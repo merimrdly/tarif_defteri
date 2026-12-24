@@ -22,6 +22,11 @@
             android:exported="false" />
 
         <activity
+            android:name=".EvdeNeVarActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".TarifFormActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
